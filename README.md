@@ -1,12 +1,67 @@
-# React + Vite
+# Letora PWA Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend for **Letora**, a lodge and apartment booking app for guests and hosts. It ships as an installable progressive web app, with an Android build wrapped by Capacitor.
 
-Currently, two official plugins are available:
+> This repository contains the frontend only; it talks to a separate API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- **React 19** + **Vite**
+- **Tailwind CSS**
+- **React Router**
+- Framer Motion, Swiper, lucide-react
+- **Capacitor** (Android app, push notifications, filesystem, haptics, status bar)
+- Deployed on Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+
+- **Guest flows:** browse apartments, view details, book, and manage bookings
+- **Host flows:** list and manage apartments, upload documents, bank account setup, host identification
+- **Auth:** registration, login, and session handling
+- Push notifications, pull-to-refresh, and an offline-friendly PWA shell
+
+## Getting started
+
+Requirements: Node 20+ and pnpm.
+
+```bash
+pnpm install
+```
+
+Create a `.env` file in the project root with the API base URL:
+
+```bash
+VITE_BASE_URL=https://your-api.example.com
+```
+
+`src/config/config.js` reads this value.
+
+```bash
+pnpm dev      # start the dev server
+pnpm lint     # run ESLint
+pnpm build    # production build
+pnpm preview  # preview the production build
+```
+
+## Android app
+
+```bash
+pnpm build
+npx cap sync android
+npx cap open android
+```
+
+## Project structure
+
+```
+src/
+  components/   shared UI (headers, buttons, layouts, pull-to-refresh)
+  pages/        auth, guest dashboard, host dashboard, onboarding, static pages
+  services/     API clients (auth, apartment, host, user, documents, push)
+  contexts/     app-wide state
+  hooks/        reusable hooks
+  config/       runtime configuration
+  utils/        helpers
+android/        Capacitor Android project
+public/         static assets and PWA icons
+```
