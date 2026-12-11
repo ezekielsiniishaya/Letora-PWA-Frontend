@@ -1,67 +1,29 @@
-# Letora PWA Frontend
+# Letora frontend
 
-Frontend for **Letora**, a lodge and apartment booking app for guests and hosts. It ships as an installable progressive web app, with an Android build wrapped by Capacitor.
+I built Letora as an apartment-booking app for guests and hosts. This repository contains the React frontend for the installable web app and the Android app packaged with Capacitor. It connects to a separate API.
 
-> This repository contains the frontend only; it talks to a separate API.
+[Frontend demo](https://letora-pwa-frontend.vercel.app/)
 
-## Stack
+## Guest and host flows
 
-- **React 19** + **Vite**
-- **Tailwind CSS**
-- **React Router**
-- Framer Motion, Swiper, lucide-react
-- **Capacitor** (Android app, push notifications, filesystem, haptics, status bar)
-- Deployed on Vercel
+- Guests can browse apartments, view details, and manage bookings.
+- Hosts can create and manage listings and complete onboarding.
+- React, Vite, React Router, and Tailwind CSS power the web interface. Capacitor wraps it for Android.
 
-## Features
+## Run locally
 
-- **Guest flows:** browse apartments, view details, book, and manage bookings
-- **Host flows:** list and manage apartments, upload documents, bank account setup, host identification
-- **Auth:** registration, login, and session handling
-- Push notifications, pull-to-refresh, and an offline-friendly PWA shell
+Install dependencies with `pnpm install`. Set `VITE_BASE_URL` in a local `.env` file to the base URL of your API. The frontend reads it in `src/config/config.js`.
 
-## Getting started
-
-Requirements: Node 20+ and pnpm.
-
-```bash
-pnpm install
-```
-
-Create a `.env` file in the project root with the API base URL:
-
-```bash
-VITE_BASE_URL=https://your-api.example.com
-```
-
-`src/config/config.js` reads this value.
-
-```bash
-pnpm dev      # start the dev server
-pnpm lint     # run ESLint
-pnpm build    # production build
-pnpm preview  # preview the production build
-```
-
-## Android app
-
-```bash
+```sh
+pnpm dev
 pnpm build
-npx cap sync android
-npx cap open android
+pnpm preview
 ```
 
-## Project structure
+For Android development, build the web app, then run `pnpm exec cap sync android` and `pnpm exec cap open android` with Android Studio installed.
 
-```
-src/
-  components/   shared UI (headers, buttons, layouts, pull-to-refresh)
-  pages/        auth, guest dashboard, host dashboard, onboarding, static pages
-  services/     API clients (auth, apartment, host, user, documents, push)
-  contexts/     app-wide state
-  hooks/        reusable hooks
-  config/       runtime configuration
-  utils/        helpers
-android/        Capacitor Android project
-public/         static assets and PWA icons
-```
+## Repository structure
+
+- `src/pages/` contains onboarding, authentication, guest, and host screens.
+- `src/components/` contains shared UI and `src/services/` contains API clients.
+- `android/` contains the Capacitor Android project.
